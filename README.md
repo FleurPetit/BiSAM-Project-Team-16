@@ -1,6 +1,6 @@
 # Does a stronger perturbation make SAM better? A controlled look at BiSAM
 
-Course project (optimization for AI). We re-evaluate **BiSAM** (Xie et al., ICML 2024, [arXiv:2407.12993](https://arxiv.org/abs/2407.12993))
+Course project (optimization for AI). We re-evaluate **BiSAM**
 against SAM and SGD on CIFAR-10 with a small ResNet-18, under an **equal gradient budget**, **equal tuning effort**,
 5 seeds and a margin-loss control, and we test whether the proposed explanation (a stronger perturbation that finds
 flatter minima) holds up.
@@ -40,7 +40,7 @@ pip install -r requirements.txt     # Python 3.10+; install the CUDA build of Py
 ```
 On Windows use `py` instead of `python` (the commands below use `python`). CIFAR-10 downloads to `./data` on first use.
 
-## Quick check (no download, CPU is fine)
+## Quick check
 ```bash
 python train.py --method bisam_log --epochs 1 --width 8 --fake_data --num_workers 0
 bash scripts/smoke.sh          # Linux/macOS: every method, 2 seeds
@@ -91,12 +91,8 @@ and trace (Hutchinson); one-step ε-sharpness; and **flip rate** (the share of c
 wrong after a perturbation of radius ρ along the cross-entropy, BiSAM, margin or random direction). Sharpness and flip rate use 1,000 fixed
 training samples in evaluation mode.
 
-## Limitations (see the report for the full list)
+## Limitations
 Small model, short schedule and one dataset; models are far from converged. Five seeds and effects about as large as the
 seed-to-seed spread. Single-seed, short tuning. Many uncorrected tests. One-step and sample-based sharpness measures.
-The code was only run on one laptop GPU (Quadro T1000), so timings are noisy.
+The code was only run on one laptop GPU (Quadro T1000), so timings are noisy. In the report the full list can be found.
 
-## References
-* Xie, Latorre, Antonakopoulos, Pethick, Cevher. *Improving SAM Requires Rethinking its Optimization Formulation.* ICML 2024.
-* Foret, Kleiner, Mobahi, Neyshabur. *Sharpness-Aware Minimization for Efficiently Improving Generalization.* ICLR 2021.
-* Kwon, Kim, Park, Choi. *ASAM: Adaptive Sharpness-Aware Minimization for Scale-Invariant Learning of Deep Neural Networks.* ICML 2021.
