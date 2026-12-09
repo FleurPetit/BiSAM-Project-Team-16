@@ -13,7 +13,6 @@ bound of the 0-1 error. The weight update still uses cross-entropy.
 2. Is BiSAM's perturbation stronger, and does it lead to flatter minima?
 3. Do flatter minima go together with better accuracy and calibration?
 4. Does a plain margin ascent loss do as well as BiSAM?
-5. Do the conclusions hold under label noise and in wall-clock time? (Label noise is implemented, `--label_noise`, but was not run for the report.)
 
 ## Repository layout
 ```
@@ -94,5 +93,5 @@ training samples in evaluation mode.
 ## Limitations
 Small model, short schedule and one dataset; models are far from converged. Five seeds and effects about as large as the
 seed-to-seed spread. Single-seed, short tuning. Many uncorrected tests. One-step and sample-based sharpness measures.
-The code was only run on one laptop GPU (Quadro T1000), so timings are noisy. In the report the full list can be found.
+The code was only run on one laptop GPU (Quadro T1000), so timings are noisy. In the report the full list of limitations can be found.
 
